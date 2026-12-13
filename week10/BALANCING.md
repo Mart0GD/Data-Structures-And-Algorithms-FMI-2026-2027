@@ -263,3 +263,10 @@ $$h \leq 2\log_2(n + 1)$$
 
 > [!NOTE]
 > На практика червено-черните дървета се използват по-често, като например в стандартната библиотека на C++ `std::map` и `std::set` и `TreeMap` в Java.
+
+### Източници 
+
+* [DWS](https://en.wikipedia.org/wiki/Day%E2%80%93Stout%E2%80%93Warren_algorithm)
+* [AVL]()
+* [Презентация за AVL дървета](https://www7.in.tum.de/~kretinsk/teaching/fundamental%20algorithms/4.pdf)
+* [Червено черни дървета](https://en.wikipedia.org/wiki/Red%E2%80%93black_tree)
