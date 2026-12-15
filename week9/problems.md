@@ -40,7 +40,6 @@
 |:-:|--------|:--------:|
 | 30 | [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | 98 |
 | 31 | [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) | 102 |
-| 32 | [Convert Sorted List to Binary Search Tree](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) | 109 |
 | 33 | [Binary Search Tree Iterator](https://leetcode.com/problems/binary-search-tree-iterator/) | 173 |
 | 34 | [Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/) | 450 |
 | 35 | [Find Largest Value in Each Tree Row](https://leetcode.com/problems/find-largest-value-in-each-tree-row/) | 515 |
