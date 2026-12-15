@@ -10,7 +10,6 @@
 | 4 | [Same Tree](https://leetcode.com/problems/same-tree/) | 100 |
 | 5 | [Symmetric Tree](https://leetcode.com/problems/symmetric-tree/) | 101 |
 | 6 | [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | 104 |
-| 7 | [Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | 108 |
 | 8 | [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/) | 110 |
 | 9 | [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) | 111 |
 | 10 | [Path Sum](https://leetcode.com/problems/path-sum/) | 112 |
