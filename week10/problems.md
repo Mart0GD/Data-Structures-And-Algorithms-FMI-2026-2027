@@ -2,7 +2,9 @@
 
 ### Задача 2 [Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/)
 
-### Задача 3 - `DSW`
+### Задача 3 [Increasing Order Search Tree](https://leetcode.com/problems/increasing-order-search-tree/submissions/2217545591/)
+
+### Задача 4 - `DSW`
 
 а) Реализирайте алгоритъма [DSW](https://en.wikipedia.org/wiki/Day%E2%80%93Stout%E2%80%93Warren_algorithm) за статично балансиране на произволно двоично дърво за дърсене.  
 
@@ -10,7 +12,7 @@
 
 в) Тествайте решението си с изродено ДДТ (Свързан списък) и накрая принтирайте по нива получилото се дърво!
 
-### Задача 4 - `Ротации`
+### Задача 5 - `Ротации`
 
 По подаден указател към корен на ДДТ имплементирайте следните две функции:
 
