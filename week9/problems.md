@@ -10,7 +10,6 @@
 | 4 | [Same Tree](https://leetcode.com/problems/same-tree/) | 100 |
 | 5 | [Symmetric Tree](https://leetcode.com/problems/symmetric-tree/) | 101 |
 | 6 | [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | 104 |
-| 7 | [Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) | 108 |
 | 8 | [Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/) | 110 |
 | 9 | [Minimum Depth of Binary Tree](https://leetcode.com/problems/minimum-depth-of-binary-tree/) | 111 |
 | 10 | [Path Sum](https://leetcode.com/problems/path-sum/) | 112 |
@@ -40,7 +39,6 @@
 |:-:|--------|:--------:|
 | 30 | [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | 98 |
 | 31 | [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) | 102 |
-| 32 | [Convert Sorted List to Binary Search Tree](https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/) | 109 |
 | 33 | [Binary Search Tree Iterator](https://leetcode.com/problems/binary-search-tree-iterator/) | 173 |
 | 34 | [Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst/) | 450 |
 | 35 | [Find Largest Value in Each Tree Row](https://leetcode.com/problems/find-largest-value-in-each-tree-row/) | 515 |
