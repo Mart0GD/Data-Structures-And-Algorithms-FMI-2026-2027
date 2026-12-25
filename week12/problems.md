@@ -34,7 +34,6 @@
 а) дължините на най-късите пътища от даден стартов връх;
 б) точния най-къс път от даден стартов връх до даден целеви връх.
 
-> [!IMPORTANT]
 > Направете, така че алгоритъма да работи под $O(N^2)$ време
 
 ## Задача 3 - K-ична пирамида 
@@ -43,7 +42,8 @@
 
 ## Задача 4 - [Сливане на K сортирани списъка](https://leetcode.com/problems/merge-k-sorted-lists/submissions/2224530726/?envType=problem-list-v2&envId=heap-priority-queue)
 
+> Използвайте std::priority_queue
+
 ## Задача 5 - [Сортирайте масива](https://leetcode.com/problems/sort-an-array/description/)
 
-> [!IMPORTANT]
 > Решете задачата, използвайки heapsort 
