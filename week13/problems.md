@@ -38,3 +38,17 @@ nums = [1,3,2,2,5,2,3,7]
 Изход: 5
 Обяснение: [3,2,2,2,3]
 ```
+
+## Задачи Leetcode
+
+**[Contains Duplicate](https://leetcode.com/problems/contains-duplicate/description/)**
+
+**[Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/description/)**
+
+**[Ransom Note](https://leetcode.com/problems/ransom-note/description/)**
+
+**[Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/description/)**
+
+**[Isomorphic Strings](https://leetcode.com/problems/isomorphic-strings/description/)**
+
+**[Word Pattern](https://leetcode.com/problems/word-pattern/description/)**
