@@ -87,15 +87,21 @@ void swap(Elem& x, Elem& y)
 Масивът се дели на сортирана и несортирана част. На всяка стъпка се взема първият елемент от несортираната част, по-големите от него се изместват с една позиция надясно и той се поставя на освободеното място. Така се подреждат карти в ръка. Подходящ е за малки или почти сортирани масиви и често довършва малките дялове при по-бързите алгоритми.
 
 ```c
-void insertionSort(int a[], int n) {
-    for (int i = 1; i < n; i++) {
-        int x = a[i];
-        int j = i - 1;
-        while (j >= 0 && a[j] > x) {
-            a[j + 1] = a[j];
-            j--;
+void insertion_sort(std::vector<int>& arr)
+{
+    if(arr.size() <= 1) return;
+
+    for(int i = 1; i < arr.size(); ++i)
+    {    
+        int pos = i;
+        int el = arr[i];
+        
+        while(pos > 0 && el < arr[pos - 1])
+        {
+            arr[pos] = arr[pos - 1];
+            pos--;
         }
-        a[j + 1] = x;
+        arr[pos] = el;
     }
 }
 ```
@@ -119,14 +125,25 @@ void insertionSort(int a[], int n) {
 На всяка стъпка се намира най-малкият елемент в несортираната част и се разменя с първия ѝ елемент. Броят на сравненията не зависи от входа, затова подреденият масив не се обработва по-бързо. Предимството е в малкия брой размени, което е полезно, когато записът в паметта е скъп.
 
 ```c
-void selectionSort(int a[], int n) {
-    for (int i = 0; i < n - 1; i++) {
+void selection_sort(std::vector<int>& arr)
+{
+    if(arr.size() <= 1) return;
+
+    for(int i = 0; i < arr.size(); ++i)
+    {
         int min = i;
-        for (int j = i + 1; j < n; j++)
-            if (a[j] < a[min])
+
+        // Търсим минимален елемент
+        for(int j = i + 1; j < arr.size(); ++j)
+        {
+            if(arr[min] > arr[j])
+            {
                 min = j;
-        if (min != i)
-            swap(&a[i], &a[min]);
+            }
+        }
+
+        // Шаблонна функция за размяна
+        swap<int>(arr[min], arr[i]);
     }
 }
 ```
@@ -150,18 +167,27 @@ void selectionSort(int a[], int n) {
 Съседните елементи се сравняват и се разменят, ако са в грешен ред. При обхождане отзад напред най-малкият елемент „изплува“ в началото, след което обхватът се стеснява. Флагът `swapped` спира алгоритъма, щом едно преминаване мине без размяна. Лесен е за разбиране, но на практика е сред най-бавните.
 
 ```c
-void bubbleSort(int a[], int n) {
-    for (int i = 0; i < n - 1; i++) {
-        int swapped = 0;
-        for (int j = n - 1; j > i; j--)
-            if (a[j - 1] > a[j]) {
-                swap(&a[j - 1], &a[j]);
-                swapped = 1;
-            }
-        if (!swapped)
-            break;
+void bubble_sort(std::vector<int>& arr)
+{
+    if(arr.size() <= 1) return;
+
+    bool swapped;
+    for(int i = 0; i < arr.size(); ++i)
+    {
+        swapped = false;
+        for(int j = 0; j < arr.size() - i - 1; ++j)
+        {
+            if(arr[j] <= arr[j + 1]) continue;
+
+            swapped = true;
+            swap<int>(arr[j], arr[j+1]);
+        }
+        
+        // Масивът е сортиран 
+        if(!swapped) break;
     }
 }
+
 ```
 
 | Характеристика | Стойност |
@@ -184,19 +210,34 @@ void bubbleSort(int a[], int n) {
 
 Подобрение на сортирането чрез вмъкване. Първо се сортират подредиците от елементи на разстояние `gap`, след което разстоянието намалява, докато стигне 1. Така елементите изминават големи разстояния с малко премествания и последното вмъкване работи върху почти сортиран масив. Скоростта зависи от избраната редица стъпки. Тук са използвани оригиналните $n/2, n/4, \dots, 1$.
 
+> [!NOTE]
+> Избор на правилни стъпки няма. През годините е имало много опити за избор на ефективна редица, но единен отговор няма!
+
 ```c
-void shellSort(int a[], int n) {
-    for (int gap = n / 2; gap > 0; gap /= 2)
-        for (int i = gap; i < n; i++) {
-            int x = a[i];
-            int j = i;
-            while (j >= gap && a[j - gap] > x) {
-                a[j] = a[j - gap];
-                j -= gap;
+void shell_sort(std::vector<int>& arr)
+{
+    int n = arr.size();
+
+    // Започваме с голяма стъпка и се надяваме
+    // да мръднем големите елементи назад
+    for(int gap = n / 2; gap > 0; gap /= 2)
+    {
+        // Правим Insertion sort през конкретна стъпка
+        for(int i = gap; i < n; ++i)
+        {
+            int pos = i;
+            int el = arr[pos];
+
+            while(pos >= gap && el < arr[pos - gap])
+            {
+                arr[pos] = arr[pos - gap];
+                pos -= gap;
             }
-            a[j] = x;
+            arr[pos] = el;
         }
+    }
 }
+
 ```
 
 | Характеристика | Стойност |
@@ -217,24 +258,42 @@ void shellSort(int a[], int n) {
 Познато е и като Cocktail Sort. Това е метод на мехурчето, при който посоката се сменя след всяко преминаване: веднъж най-големият елемент отива в края, веднъж най-малкият - в началото. Така малка стойност в края на масива стига до мястото си с едно преминаване. Помни се мястото на последната размяна, за да се стеснява обхватът по-бързо. Броят на размените обаче е същият като при мехурчето.
 
 ```c
-void shakerSort(int a[], int n) {
-    int left = 0, right = n - 1;
-    while (left < right) {
-        int last = left;
-        for (int j = left; j < right; j++)
-            if (a[j] > a[j + 1]) {
-                swap(&a[j], &a[j + 1]);
-                last = j;
-            }
-        right = last;
+void shake_sort(std::vector<int>& arr)
+{
+    int n = arr.size();
+    
+    bool swapped = true;
+    int lo = 0;
+    int hi = n - 1;
+    
+    while(swapped)
+    {
+        swapped = false;
 
-        last = right;
-        for (int j = right; j > left; j--)
-            if (a[j - 1] > a[j]) {
-                swap(&a[j - 1], &a[j]);
-                last = j;
+        for(int i = 0; i < hi; ++i)
+        {
+            if(arr[i] > arr[i+1])
+            {
+                swap<int>(arr[i], arr[i+1]);
+                swapped = true;
             }
-        left = last;
+        }
+
+        if(!swapped) break;
+
+        swapped = false;
+        --hi;
+
+        for(int i = hi - 1; i >= lo; --i)
+        {
+            if(arr[i] > arr[i + 1])
+            {
+                swap<int>(arr[i], arr[i+1]);
+                swapped = true;
+            }
+        }
+
+        ++lo;
     }
 }
 ```
@@ -258,32 +317,30 @@ void shakerSort(int a[], int n) {
 Избира се опорен елемент и масивът се разделя така, че по-малките да са вляво, а по-големите - вдясно. След това двата дяла се сортират по същия начин. Случайният избор на опорен елемент прави най-лошия случай малко вероятен. Рекурсията е само върху по-малкия дял, а по-големият се обработва в цикъла, което ограничава стека до $O(\log n)$. На практика е сред най-бързите универсални алгоритми.
 
 ```c
-static void quickSortRange(int a[], int lo, int hi) {
-    while (lo < hi) {
-        int x = a[lo + rand() % (hi - lo + 1)];
-        int i = lo, j = hi;
-        while (i <= j) {
-            while (a[i] < x) i++;
-            while (a[j] > x) j--;
-            if (i <= j) {
-                swap(&a[i], &a[j]);
-                i++;
-                j--;
-            }
-        }
-        if (j - lo < hi - i) {
-            quickSortRange(a, lo, j);
-            lo = i;
-        } else {
-            quickSortRange(a, i, hi);
-            hi = j;
-        }
-    }
-}
+void quick_sort(std::vector<int>& arr, int l, int r)
+{
+    int i, j, x;
+    i = l;
+    j = r;
+    x = arr[r];
 
-void quickSort(int a[], int n) {
-    quickSortRange(a, 0, n - 1);
-}
+    // Правим partion (може да е отделна функция)
+    do {
+        while (x > arr[i]) i++;
+        while (x < arr[j]) j--;
+
+        // Срещнали сме грешени елементи => разменяме
+        if (i <= j) {
+            swap<int>(arr[i], arr[j]);
+            i++;
+            j--;
+        }
+    } while (j >= i);
+
+    // Преместваме интервала рекурсивно
+    if (j > l) quick_sort(arr,l, j);
+    if (i < r) quick_sort(arr,i, r); 
+} 
 ```
 
 | Характеристика | Стойност |
@@ -304,19 +361,30 @@ void quickSort(int a[], int n) {
 Познат е и като Comb Sort. При мехурчето големите стойности („зайци“) се придвижват бързо, а малките стойности в края („костенурки“) - само с една позиция на преминаване. Тук се сравняват елементи на разстояние `gap`, което намалява с коефициент 1,3 до 1, и костенурките бързо изчезват. За разлика от Shell Sort използва размени, а не вмъкване.
 
 ```c
-void combSort(int a[], int n) {
-    int gap = n;
-    int swapped = 1;
-    while (gap > 1 || swapped) {
-        gap = (int)(gap / 1.3);
-        if (gap < 1)
-            gap = 1;
-        swapped = 0;
-        for (int i = 0; i + gap < n; i++)
-            if (a[i] > a[i + gap]) {
-                swap(&a[i], &a[i + gap]);
-                swapped = 1;
+void comb_sort(std::vector<int>& arr)
+{
+    size_t n     = arr.size();
+    size_t gap   = n;
+    bool swapped = true;
+
+    // Докато не е сортирано и дупката не е 1
+    while (gap != 1 || swapped == true)
+    {
+        // Изчисляваме прехода 
+        gap = (size_t)(gap*0.76923076923);
+        if(gap < 1) gap = 1; // при грешка в закръглянето
+        
+        swapped = false;
+
+        // Сравняваме
+        for (size_t i = 0; i < n - gap; i++)
+        {
+            if (arr[i] > arr[i+gap])
+            {
+                swap(arr[i], arr[i+gap]);
+                swapped = true;
             }
+        }
     }
 }
 ```
@@ -339,25 +407,34 @@ void combSort(int a[], int n) {
 Масивът се разглежда като двоично дърво и се преобразува в пирамида, в която всеки родител е не по-малък от наследниците си. Най-големият елемент е в корена. Той се разменя с последния, пирамидата се скъсява с един елемент и новият корен се отсява надолу. Гарантира $O(n \log n)$ без допълнителен масив, но обикновено е по-бавен от Quick Sort.
 
 ```c
-static void sift(int a[], int i, int n) {
+void sift(std::vector<int>& a, int i, int n)
+{
     int x = a[i];
     int child;
-    while ((child = 2 * i + 1) < n) {
-        if (child + 1 < n && a[child + 1] > a[child])
-            child++;
-        if (a[child] <= x)
-            break;
+    
+    while ((child = 2 * i + 1) < n)
+    {
+        if (child + 1 < n && a[child + 1] > a[child]) child++;
+        if (a[child] <= x) break;
+
         a[i] = a[child];
         i = child;
     }
+    
     a[i] = x;
 }
 
-void heapSort(int a[], int n) {
-    for (int i = n / 2 - 1; i >= 0; i--)
-        sift(a, i, n);
+void hsort(std::vector<int>& a)
+{
+    int n = a.size();
+    
+    // Heapify -> правим масива max heap
+    for (int i = n / 2 - 1; i >= 0; i--) sift(a, i, n);
+
+    // Използваме своиството на max_heap.
+    // Най-големият е отгоре!
     for (int end = n - 1; end > 0; end--) {
-        swap(&a[0], &a[end]);
+        swap<int>(a[0], a[end]);
         sift(a, 0, end);
     }
 }
