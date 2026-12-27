@@ -453,6 +453,69 @@ void hsort(std::vector<int>& a)
 | Адаптивен | Не |
 | Конвейерност | Частична |
 
+#### 9. Merge Sort (Сортиране чрез сливане)
+
+Алгоритъмът следва принципа „разделяй и владей“. Масивът се дели на две половини, всяка се сортира рекурсивно по същия начин, а после двете сортирани половини се сливат в една. При сливането се сравняват първите невзети елементи на двете части и по-малкият се записва в резултата. Дълбочината на рекурсията е около $\log_2 n$, а на всяко ниво се обработват всички $n$ елемента, затова сложността е $n \log n$ при всякакъв вход. Цената е допълнителната памет за двете копия `L` и `R`. Подходящ е, когато е нужна устойчивост или гарантирано време, както и за свързани списъци и външно сортиране.
+
+```cpp
+void merge(std::vector<int>& arr, int left, int mid, int right)
+{                         
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+    std::vector<int> L(n1), R(n2);
+
+    for (int i = 0; i < n1; i++) L[i] = arr[left + i];
+    for (int j = 0; j < n2; j++) R[j] = arr[mid + 1 + j];
+
+    int i = 0, j = 0;
+    int k = left;
+
+    while (i < n1 && j < n2) {
+        
+        if (L[i] <= R[j]) arr[k] = L[i++];
+        else              arr[k] = R[j++];
+        
+        k++;
+    }
+
+    while (i < n1) arr[k++] = L[i++];
+    while (j < n2) arr[k++] = R[j++];
+}
+
+void ms_wrapper(std::vector<int>& arr, int left, int right){
+    
+    if (left >= right) return;
+
+    int mid = left + (right - left) / 2;
+
+    // Рекурсивна стъпка
+    ms_wrapper(arr, left, mid);
+    ms_wrapper(arr, mid + 1, right);
+    
+    merge(arr, left, mid, right);
+}
+
+void merge_sort(std::vector<int>& arr)
+{
+    ms_wrapper(arr, 0, arr.size() - 1);
+}
+```
+
+| Характеристика | Стойност |
+|:--|:--|
+| Най-добро | $\Omega(n \log n)$ |
+| Средно | $\Theta(n \log n)$ |
+| Най-лошо | $O(n \log n)$ |
+| Сравнения | мин. $\approx \frac{n}{2} \log_2 n$, макс. $\approx n \log_2 n - n + 1$ |
+| Премествания | винаги $\approx 2n \log_2 n$ (копиране в `L` и `R` и обратно) |
+| Памет | $O(n)$, плюс $O(\log n)$ за стека |
+| Устойчив | Да - при равни ключове се взема елементът от лявата част |
+| Тип на данните | Универсален |
+| Паралелност | Висока (двете половини са независими) |
+| Адаптивен | Не |
+| Конвейерност | Да |
+
 ## Сортиране чрез трансформации
 
 #### 1. Counting Sort
@@ -499,81 +562,53 @@ void countingSort(int a[], int n) {
 | Адаптивен | Не |
 | Конвейерност | Частична |
 
-#### 2. Bucket Sort (Сортиране с кофи)
-
-Елементите се разпределят в кофи според стойността си, всяка кофа се сортира отделно (тук чрез вмъкване) и кофите се обединяват по ред. При равномерно разпределени данни във всяка кофа попадат малко елементи и общото време е линейно. Ако почти всичко попадне в една кофа, методът се свежда до сортиране чрез вмъкване. Примерът работи за реални числа в интервала $[0, 1)$ и използва $k = n$ кофи.
-
-```c
-void bucketSort(double a[], int n) {
-    if (n < 2)
-        return;
-    int *start = calloc(n + 1, sizeof *start);
-    int *pos = malloc(n * sizeof *pos);
-    double *b = malloc(n * sizeof *b);
-    if (start && pos && b) {
-        /* start[k] е началото на кофа k в масива b */
-        for (int i = 0; i < n; i++)
-            start[(int)(a[i] * n) + 1]++;
-        for (int k = 0; k < n; k++)
-            start[k + 1] += start[k];
-        memcpy(pos, start, n * sizeof *pos);
-        for (int i = 0; i < n; i++)
-            b[pos[(int)(a[i] * n)]++] = a[i];
-
-        /* сортиране на всяка кофа чрез вмъкване */
-        for (int k = 0; k < n; k++)
-            for (int i = start[k] + 1; i < start[k + 1]; i++) {
-                double x = b[i];
-                int j = i - 1;
-                while (j >= start[k] && b[j] > x) {
-                    b[j + 1] = b[j];
-                    j--;
-                }
-                b[j + 1] = x;
-            }
-        memcpy(a, b, n * sizeof *a);
-    }
-    free(start);
-    free(pos);
-    free(b);
-}
-```
-
-| Характеристика | Стойност |
-|:--|:--|
-| Най-добро | $\Omega(n + k)$ |
-| Средно | $\Theta(n + k)$ при равномерно разпределение и $k \approx n$ |
-| Най-лошо | $O(n^2)$ - всичко в една кофа |
-| Сравнения | само вътре в кофите: средно $O(n)$, макс. $n(n-1)/2$ |
-| Памет | $O(n + k)$ |
-| Устойчив | Да - ако кофите се сортират с устойчив алгоритъм |
-| Тип на данните | Равномерно разпределени числа |
-| Паралелност | Висока (кофите са независими) |
-| Адаптивен | Не |
-| Конвейерност | Частична |
-
-#### 3. Radix Sort (Метод на бройните системи)
+#### 2. Radix Sort (Метод на бройните системи)
 
 Числата се разглеждат като записани в бройна система с основа $k$. Елементите се разпределят по последната си цифра, после по предпоследната и така до най-старшата. Всяко преминаване е устойчиво, затова подредбата от предишните цифри се запазва. Удобно е основата да е степен на 2, за да се отделят цифрите с побитови операции. Тук $k = 16$, а числата са без знак.
 
 ```c
-void radixSort(unsigned a[], int n) {
-    if (n < 2)
-        return;
-    unsigned *out = malloc(n * sizeof *out);
-    if (!out)
-        return;
-    for (unsigned shift = 0; shift < 8 * sizeof(unsigned); shift += 4) {
-        int cnt[17] = {0};
-        for (int i = 0; i < n; i++)
-            cnt[((a[i] >> shift) & 15) + 1]++;
-        for (int d = 0; d < 16; d++)
-            cnt[d + 1] += cnt[d];
-        for (int i = 0; i < n; i++)
-            out[cnt[(a[i] >> shift) & 15]++] = a[i];
-        memcpy(a, out, n * sizeof *a);
+// Стабилен алгоритъм
+void counting_sort_r(std::vector<int>& arr, int exp)
+{
+    if(arr.empty()) return;
+    assert(exp > 0);
+
+    // Само 10 числа
+    int cnt[10] = {0};
+    const int n = arr.size();
+
+    std::vector<int> res(n);
+
+    for(int i = 0; i < n; ++i)
+    {
+        cnt[(arr[i] / exp) % 10]++;
     }
-    free(out);
+
+    for(int i = 1; i < 10; ++i)
+    {
+        cnt[i] += cnt[i - 1];
+    }
+    
+    for(int i = n - 1; i >= 0; --i)
+    {
+        int index = --cnt[(arr[i] / exp) % 10];
+        res[index] = arr[i];
+    }
+
+    std::swap(res,arr);
+}
+
+// Сортирам веднъж по всяка цифра 
+void radix_sort(std::vector<int>& arr)
+{
+    if(arr.empty()) return;
+
+    int max_num = arr[0];
+    for(int i = 1; i < arr.size(); ++i)
+        max_num = std::max(max_num, arr[i]);
+
+    for(int exp = 1; max_num / exp > 0; exp *= 10)
+        counting_sort_r(arr, exp);
 }
 ```
 
